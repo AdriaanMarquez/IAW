@@ -95,6 +95,18 @@ def api_podcast(id):
 
     return jsonify(podcast)
 
+@app.route("/api/podcasts/<int:id>/ficha", methods=["GET"])
+def api_ficha(id):
+    ficha = None
+    for p in leer_podcasts():
+        if p["id"] == id:
+            return jsonify({"titulo": p["titulo"], "minutos": p["minutos"]})
+            ficha = p
+    if ficha is None:
+        return jsonify({"error": "No existe ese podcast"}), 404
+
+    return jsonify(ficha)
+
 @app.route("/api/entrar", methods=["POST"])
 def entrar():
     pass
