@@ -17,11 +17,21 @@ informe)                     # 👀 resuelto: cómo está la web, de un vistazo
     ;;
 
 exportar)                    # ✍️ A4 · las noticias en dos formatos: WXR (para otro WordPress) y CSV (para una hoja de cálculo)
-    echo "✘ exportar: sin hacer" >&2; exit 1
+    dir=/trabajo/exportar
+    mkdir -p "$dir"
+    wp export --dir="$dir" --post_type=post
+    wp post list --post_type=post --post_status=publish \
+        --fields=ID,post_date,post_title,post_name --format=csv > "$dir/noticias-$fecha.csv"
+    ls -l "$dir"
     ;;
 
 copia)                       # ✍️ A4 · la base de datos + wp-content, en una carpeta con la fecha; se guardan las 2 últimas
-    echo "✘ copia: sin hacer" >&2; exit 1
+    destino="$COPIAS/$fecha"
+    mkdir -p "$destino"
+    wp db export "$destino/olabrava.sql"
+    tar -czf "$destino/wp-content.tar.gz" -C "$WEB" wp-content
+    ls -1d "$COPIAS"/*/ | head -n -"$GUARDAR" | xargs -r rm -rf    # quedan las 2 últimas
+    echo "Copia en $destino"
     ;;
 
 restaurar)                   # 👀 resuelto: la copia que se diga, o la última; antes, comprobar que está entera
