@@ -1,0 +1,29 @@
+[2026-11-06 12:20:56,557] ERROR in app: Exception on /error [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/flask/app.py", line 1473, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/flask/app.py", line 882, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/flask/app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/flask/app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/polideportivo/app.py", line 168, in error
+    return f"Cada hora libre sale a {len(PISTAS) / horas_libres} pistas"
+                                     ~~~~~~~~~~~~^~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+[2026-11-06 12:21:14 +0000] [1] [INFO] Handling signal: term
+[2026-11-06 12:21:14 +0000] [9] [INFO] Worker exiting (pid: 9)
+[2026-11-06 12:21:14 +0000] [13] [INFO] Worker exiting (pid: 13)
+[2026-11-06 12:21:14 +0000] [17] [INFO] Worker exiting (pid: 17)
+[2026-11-06 12:21:14 +0000] [11] [INFO] Worker exiting (pid: 11)
+[2026-11-06 12:21:14 +0000] [14] [INFO] Worker exiting (pid: 14)
+[2026-11-06 12:21:14 +0000] [15] [INFO] Worker exiting (pid: 15)
+[2026-11-06 12:21:14 +0000] [16] [INFO] Worker exiting (pid: 16)
+[2026-11-06 12:21:14 +0000] [10] [INFO] Worker exiting (pid: 10)
+[2026-11-06 12:21:14 +0000] [12] [INFO] Worker exiting (pid: 12)
+[2026-11-06 12:21:14 +0000] [1] [INFO] Shutting down: Master

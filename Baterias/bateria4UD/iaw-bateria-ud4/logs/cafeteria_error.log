@@ -1,0 +1,2 @@
+2026/11/06 10:23:20 [error] 494#494: *96 access forbidden by rule, client: 172.18.0.3, server: cafeteria.iaw.local, request: "GET /info.php HTTP/1.1", host: "cafeteria.iaw.local"
+2026/11/06 10:23:20 [error] 489#489: *97 access forbidden by rule, client: 172.18.0.3, server: cafeteria.iaw.local, request: "GET /inc/platos.php HTTP/1.1", host: "cafeteria.iaw.local"

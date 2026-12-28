@@ -1,0 +1,4 @@
+
+[06-Nov-2026 10:23:18]  [pool www] pid 13
+script_filename = /var/www/cafeteria/lento.php
+[0x00007a1df50130b0] sleep() /var/www/cafeteria/lento.php:5
